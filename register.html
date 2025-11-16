@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="John M. J" />
+  <title>Register Your Laundry Shop</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .register-container { max-width: 600px; margin: 40px auto; padding: 20px; }
+    .form-group { margin-bottom: 16px; display: flex; flex-direction: column; }
+    .form-group label { font-weight: 600; margin-bottom: 6px; color: var(--primary); }
+    .form-group input, .form-group textarea, .form-group select {
+      padding: 10px;
+      border: 1px solid #d0e7ff;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-actions { display: flex; gap: 12px; margin-top: 20px; }
+    .btn { padding: 10px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #d0e7ff; color: var(--primary); }
+    .btn:hover { opacity: 0.9; }
+    .success-msg { color: green; margin-top: 12px; }
+    .error-msg { color: red; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <h1>Register Your Laundry Shop</h1>
+    <p>Join our network and reach more customers</p>
+  </header>
+
+  <main class="register-container">
+    <form id="registerForm">
+      <div class="form-group">
+        <label for="shopName">Shop Name *</label>
+        <input type="text" id="shopName" name="shopName" required placeholder="e.g., Quick Clean Laundry" />
+      </div>
+
+      <div class="form-group">
+        <label for="ownerName">Owner Name *</label>
+        <input type="text" id="ownerName" name="ownerName" required placeholder="Your full name" />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required placeholder="your@email.com" />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number *</label>
+        <input type="tel" id="phone" name="phone" required placeholder="+1 (555) 123-4567" />
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address *</label>
+        <input type="text" id="address" name="address" required placeholder="Street address" />
+      </div>
+
+      <div class="form-group">
+        <label for="city">City *</label>
+        <input type="text" id="city" name="city" required placeholder="City name" />
+      </div>
+
+      <div class="form-group">
+        <label for="postcode">Postcode *</label>
+        <input type="text" id="postcode" name="postcode" required placeholder="Postal code" />
+      </div>
+
+      <div class="form-group">
+        <label for="pricePerKg">Price Per KG ($) *</label>
+        <input type="number" id="pricePerKg" name="pricePerKg" required placeholder="2.50" step="0.01" min="0" />
+      </div>
+
+      <div class="form-group">
+        <label for="services">Services Offered *</label>
+        <input type="text" id="services" name="services" required placeholder="e.g., Wash & Dry, Ironing, Express Service" />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Shop Description</label>
+        <textarea id="description" name="description" placeholder="Tell customers about your shop, experience, special offers, etc."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="hours">Operating Hours *</label>
+        <input type="text" id="hours" name="hours" required placeholder="e.g., Mon-Fri 8am-6pm, Sat 9am-4pm" />
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Register Shop</button>
+        <button type="reset" class="btn btn-secondary">Clear Form</button>
+        <a href="index.html" style="padding: 10px 16px; text-decoration: none; color: var(--primary);">← Back to Search</a>
+      </div>
+
+      <div id="message"></div>
+    </form>
+  </main>
+
+  <footer class="app-footer">
+    <small>Register your laundry shop and start serving customers</small>
+  </footer>
+
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('message');
+      
+      // Collect form data
+      const shop = {
+        id: Date.now(), // simple unique ID
+        name: document.getElementById('shopName').value,
+        owner: document.getElementById('ownerName').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        address: document.getElementById('address').value,
+        city: document.getElementById('city').value,
+        postcode: document.getElementById('postcode').value,
+        pricePerKg: parseFloat(document.getElementById('pricePerKg').value),
+        services: document.getElementById('services').value,
+        description: document.getElementById('description').value,
+        hours: document.getElementById('hours').value,
+        rating: 5.0, // new shops start with 5.0 rating
+        distanceKm: 0 // customer will calculate based on location
+      };
+
+      // Save to localStorage (client-side) — later replace with a backend API
+      let shops = JSON.parse(localStorage.getItem('laundryShops') || '[]');
+      shops.push(shop);
+      localStorage.setItem('laundryShops', JSON.stringify(shops));
+
+      // Show success message
+      msg.innerHTML = `<div class="success-msg">✓ Shop registered successfully! <a href="index.html">View all shops →</a></div>`;
+      document.getElementById('registerForm').reset();
+    });
+  </script>
+</body>
+</html>

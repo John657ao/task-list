@@ -1,0 +1,52 @@
+{
+  "shops": [
+    {
+      "id": 1,
+      "name": "Quick Clean Laundry",
+      "owner": "Maria Garcia",
+      "email": "maria@quickclean.com",
+      "phone": "+1 (555) 123-4567",
+      "address": "123 Main St",
+      "city": "New York",
+      "postcode": "10001",
+      "pricePerKg": 2.50,
+      "services": "Wash & Dry, Ironing, Express Service",
+      "description": "Fast, reliable laundry service with 5+ years experience. We specialize in delicate fabrics and express delivery.",
+      "hours": "Mon-Fri 8am-6pm, Sat 9am-4pm, Sun 10am-3pm",
+      "rating": 4.6,
+      "distanceKm": 0.6
+    },
+    {
+      "id": 2,
+      "name": "Sparkle Wash",
+      "owner": "John Smith",
+      "email": "john@sparklewash.com",
+      "phone": "+1 (555) 234-5678",
+      "address": "456 Oak Ave",
+      "city": "New York",
+      "postcode": "10002",
+      "pricePerKg": 2.00,
+      "services": "Wash & Dry, Stain Removal, Eco-Friendly Cleaning",
+      "description": "Eco-friendly laundry using sustainable detergents. Perfect for sensitive skin and the environment.",
+      "hours": "Daily 7am-7pm",
+      "rating": 4.2,
+      "distanceKm": 1.2
+    },
+    {
+      "id": 3,
+      "name": "Pro Laundry Services",
+      "owner": "Ahmed Hassan",
+      "email": "ahmed@prolaundry.com",
+      "phone": "+1 (555) 345-6789",
+      "address": "789 Pine Rd",
+      "city": "New York",
+      "postcode": "10003",
+      "pricePerKg": 1.80,
+      "services": "Commercial Laundry, Bulk Orders, Same-Day Delivery",
+      "description": "Professional laundry service for businesses and bulk orders. Same-day delivery available.",
+      "hours": "Mon-Sat 6am-8pm, Sun 8am-6pm",
+      "rating": 4.8,
+      "distanceKm": 2.8
+    }
+  ]
+}

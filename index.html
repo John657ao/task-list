@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="author" content="John M. J" />
+	<meta name="description" content="Find the nearest laundry shops with best prices and ratings. Register your shop and reach more customers." />
+	<meta name="theme-color" content="#0f62f3" />
+<title>World Mark Laundry</title>
+<link rel="stylesheet" href="style.css" />
+	<link rel="manifest" href="manifest.json" />
+</head>
+<body>
+<header class="app-header">
+	<h1>World Mark Laundry</h1>
+	<p>Find the nearest laundry shops with the best prices and ratings</p>
+</header>
+<main class="app-main">
+	<section id="controls">
+		<input id="search" type="search" placeholder="Search by city, postcode, or shop name" />
+		<button id="locate-btn">Use My Location</button>
+		<a href="register.html" class="btn-register">+ Register Shop</a>
+	</section>
+	<section id="results">
+		<div id="status">Enter a search or use location</div>
+		<ul id="shops" class="shop-list" aria-live="polite"></ul>
+	</section>
+</main>
+<footer>
+	<small>Made for all devices — responsive & accessible • Author: John M. J</small>
+</footer>
+<script src="script.js" defer></script>
+
+<script>
+  // Register service worker for offline support and caching
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service-worker.js')
+      .then(reg => console.log('Service Worker registered'))
+      .catch(err => console.error('Service Worker registration failed:', err));
+  }
+</script>
+</body>
+</html>
